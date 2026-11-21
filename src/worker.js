@@ -7,7 +7,8 @@ export default {
         const auth = request.headers.get("Authorization");
 
         // 🔐 Simple API key check
-        if (auth !== `Bearer ${API_KEY}`) {
+        // Fail closed: if the secret is missing, never accept "Bearer undefined".
+        if (!API_KEY || auth !== `Bearer ${API_KEY}`) {
             return json({ error: "Unauthorized" }, 401);
         }
 
@@ -84,7 +85,8 @@ export default {
         try {
             const { model, modelPayload, stream = false } = await request.json();
 
-            log({ model, modelPayload, stream });
+            // Do not log modelPayload: it may contain base64 images or user content.
+            log({ model, stream });
 
             if (!model)        return json({ error: "model parameter is required" }, 400);
             if (!modelPayload) return json({ error: "modelPayload parameter is required" }, 400);
@@ -118,11 +120,15 @@ export default {
                 return new Response(result, { headers: { "Content-Type": contentType } });
             }
 
-            // JSON-serialisable results
-            const body = result?.response !== undefined ? result.response : JSON.stringify(result);
-            return new Response(typeof body === "string" ? body : JSON.stringify(body), {
-                headers: { "Content-Type": contentType },
-            });
+            // Text output: return the string as text/plain (it is not JSON, so
+            // labelling it application/json was invalid).
+            const text = result?.response;
+            if (typeof text === "string") {
+                return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+            }
+
+            // Structured output: valid JSON with the correct Content-Type.
+            return json(text !== undefined ? text : result);
         } catch (err) {
             return json({ error: "Failed to generate content", details: err.message }, 500);
         }
@@ -157,8 +163,10 @@ function normalizePayload(payload, model) {
  * WebSocket endpoint, bidirectionally forwarding all messages.
  */
 async function handleRealtimeProxy(request, model, env) {
+    // Workers open outbound WebSockets with fetch() on an https:// URL plus an
+    // Upgrade header (wss:// is not accepted by fetch in Workers).
     const upstreamUrl =
-        `wss://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/run/${encodeURIComponent(model)}`;
+        `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/ai/run/${encodeURIComponent(model)}`;
 
     // Connect to upstream
     let upstreamResponse;

@@ -322,6 +322,58 @@ export const ALL_MODELS = [
     {
         "name": "@cf/meta/llama-3.1-8b-instruct-fast",
         "description": "[Fast version] The Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models. The Llama 3.1 instruction tuned text only models are optimized for multilingual dialogue use cases and outperform many of the available open source and closed chat models on common industry benchmarks."
+    },
+    {
+        "name": "@cf/swiss-ai/apertus-v1.5-8b",
+        "description": "Apertus v1.5 8B: multilingual open model with 262,144 token context, vision and function calling. Access requires a form."
+    },
+    {
+        "name": "@cf/utter-project/eurollm-9b-it",
+        "description": "EuroLLM 9B instruct: multilingual model for European languages with a 32,000 token context. Access requires a form."
+    },
+    {
+        "name": "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+        "description": "DeepSeek-V4.1-Flash: multimodal MoE model with 1M token context, agentic workloads and vision input. Paid plan required."
+    },
+    {
+        "name": "@cf/zai-org/glm-5.3",
+        "description": "GLM-5.3: Z.ai agentic coding model with 1M token context, reasoning and function calling. Paid plan required."
+    },
+    {
+        "name": "@cf/thinkingmachines/inkling-2-small",
+        "description": "Inkling 2 Small: 594B MoE (18B active) model accepting text and image input with 1M token context. Paid plan required."
+    },
+    {
+        "name": "@cf/daily-co/phonellm-mini-alpha-2",
+        "description": "PhoneLLM Mini Alpha 2: voice-agent-tuned model based on Nemotron Nano 30B with a 262,140 token context."
+    },
+    {
+        "name": "@cf/qwen/qwen3.8-27b",
+        "description": "Qwen3.8 27B: instruct model for vision and agentic work with 262,144 token context and reasoning."
+    },
+    {
+        "name": "@cf/cloudflare/clairic",
+        "description": "Clairic (preview): typed extraction and estimation model returning values with confidence scores."
+    },
+    {
+        "name": "@cf/cloudflare/clairic-flash",
+        "description": "Clairic Flash (early research preview): faster variant of Clairic for typed extraction and estimation."
+    },
+    {
+        "name": "@cf/cloudflare/clef",
+        "description": "CLEF (preview): 27B multimodal decision model returning per-option probabilities for typed questions."
+    },
+    {
+        "name": "@cf/cloudflare/clef-flash",
+        "description": "CLEF Flash (preview): 9B fast multimodal decision model with a 24,576 token context."
+    },
+    {
+        "name": "@cf/cloudflare/clef-omni",
+        "description": "CLEF Omni (preview): 30B MoE (3B active) decision model that adds audio and video input."
+    },
+    {
+        "name": "@cf/google/embeddinggemma-2",
+        "description": "EmbeddingGemma 2: 768-dimension multimodal embeddings for text, image, video and audio with an 8,192 token context."
     }
 ]
 
@@ -482,6 +534,21 @@ export const MODEL_META = {
 
     // ── Image Classification ──────────────────────────────────────────────
     '@cf/microsoft/resnet-50': meta(TASK.IMAGE_CLASSIFICATION),
+
+    // ── Added: new Workers AI models ─────────────────────────────────────
+    '@cf/swiss-ai/apertus-v1.5-8b': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/utter-project/eurollm-9b-it': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/deepseek-ai/deepseek-v4.1-flash-1017': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/zai-org/glm-5.3': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/thinkingmachines/inkling-2-small': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/daily-co/phonellm-mini-alpha-2': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/qwen/qwen3.8-27b': meta(TASK.TEXT_GENERATION, [CONN.STREAM]),
+    '@cf/cloudflare/clairic': meta(TASK.TEXT_GENERATION),
+    '@cf/cloudflare/clairic-flash': meta(TASK.TEXT_GENERATION),
+    '@cf/cloudflare/clef': meta(TASK.TEXT_GENERATION),
+    '@cf/cloudflare/clef-flash': meta(TASK.TEXT_GENERATION),
+    '@cf/cloudflare/clef-omni': meta(TASK.TEXT_GENERATION),
+    '@cf/google/embeddinggemma-2': meta(TASK.TEXT_EMBEDDINGS),
 };
 
 // Set of model names that accept real-time (WebSocket) connections
