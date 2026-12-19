@@ -83,7 +83,13 @@ export default {
         }
 
         try {
-            const { model, modelPayload, stream = false } = await request.json();
+            let parsed;
+            try {
+                parsed = await request.json();
+            } catch {
+                return json({ error: "Request body must be valid JSON" }, 400);
+            }
+            const { model, modelPayload, stream = false } = parsed ?? {};
 
             // Do not log modelPayload: it may contain base64 images or user content.
             log({ model, stream });

@@ -8,7 +8,7 @@ Base URL: `https://<your-worker-domain>` with header `Authorization: Bearer <API
 ```bash
 curl -s https://<worker>/run-model \
   -H "Authorization: Bearer $API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"@cf/meta/llama-3.2-3b-instruct","modelPayload":{"messages":[{"role":"user","content":"Summarize: ..."}]}}'
+  -d '{"model":"@cf/google/gemma-4-26b-a4b-it","modelPayload":{"messages":[{"role":"user","content":"Summarize: ..."}]}}'
 ```
 
 Text models return `text/plain`. Embedding, classification and other structured models return JSON.
@@ -17,7 +17,7 @@ Text models return `text/plain`. Embedding, classification and other structured 
 
 | Task | Model | Why |
 |---|---|---|
-| Summarize, rewrite, extract short facts | `@cf/meta/llama-3.2-3b-instruct` | Smallest capable instruct model. Cheapest for simple text work. |
+| Summarize, rewrite, extract short facts | `@cf/google/gemma-4-26b-a4b-it` | Low-cost instruct model ($0.10 / $0.30 per M tokens). Good default for simple text work. |
 | Chat-style Q&A, reformatting, lists | `@cf/zai-org/glm-4.7-flash` | Fast multilingual model, 131k context. |
 | Code snippets, small refactors, test stubs | `@cf/qwen/qwen2.5-coder-32b-instruct` | Code-tuned. Use it for anything touching source. |
 | Harder reasoning on a short problem | `@cf/openai/gpt-oss-20b` | Reasoning model, cheaper than the 120b variant. |
@@ -26,7 +26,7 @@ Text models return `text/plain`. Embedding, classification and other structured 
 | Sentiment or label classification | `@cf/huggingface/distilbert-sst-2-int8` | Very cheap binary sentiment. |
 | Semantic search, dedupe, clustering | `@cf/baai/bge-small-en-v1.5` | Small, fast English embeddings. Use `@cf/baai/bge-m3` for multilingual. |
 | Re-ranking search results | `@cf/baai/bge-reranker-base` | Scores query/document pairs. |
-| Speech to text (short clips) | `@cf/openai/whisper-tiny-en` | Smallest ASR model, English only. |
+| Speech to text (short clips) | `@cf/openai/whisper-large-v3-turbo` | Fast multilingual ASR model. |
 | Image description | `@cf/meta/llama-3.2-11b-vision-instruct` | Vision input. Send `image` as base64. |
 
 ## Caveats

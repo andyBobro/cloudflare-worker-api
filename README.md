@@ -24,7 +24,7 @@ Returns the full list of available models with their names and descriptions.
 ```json
 {
   "models": [
-    { "name": "@cf/meta/llama-3.2-3b-instruct", "description": "..." },
+    { "name": "@cf/google/gemma-4-26b-a4b-it", "description": "..." },
     ...
   ]
 }
@@ -40,7 +40,7 @@ Returns metadata for a specific model: its output content type, task category, a
 
 | Param | Required | Description |
 |---|---|---|
-| `model` | ✅ | Full model name, e.g. `@cf/meta/llama-3.2-3b-instruct` |
+| `model` | ✅ | Full model name, e.g. `@cf/google/gemma-4-26b-a4b-it` |
 
 **Example**
 ```
@@ -80,7 +80,7 @@ Runs a model and returns its output. Supports batch inference and SSE streaming.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `model` | string | ✅ | Full model name, e.g. `@cf/meta/llama-3.2-3b-instruct` |
+| `model` | string | ✅ | Full model name, e.g. `@cf/google/gemma-4-26b-a4b-it` |
 | `modelPayload` | object | ✅ | Input passed directly to the model (prompt, messages, audio, etc.) |
 | `stream` | boolean | ❌ | Set `true` to receive a streaming SSE response. Only valid for models with the `stream` connection type. Default: `false` |
 
@@ -91,7 +91,7 @@ POST /run-model
 Content-Type: application/json
 
 {
-  "model": "@cf/meta/llama-3.2-3b-instruct",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
   "modelPayload": {
     "messages": [{ "role": "user", "content": "What is the capital of France?" }]
   }
@@ -152,7 +152,7 @@ POST /run-model
 Content-Type: application/json
 
 {
-  "model": "@cf/meta/llama-3.2-3b-instruct",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
   "modelPayload": {
     "messages": [{ "role": "user", "content": "Tell me a joke" }]
   },

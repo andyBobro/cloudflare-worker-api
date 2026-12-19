@@ -51,7 +51,7 @@ paths:
           required: true
           schema:
             type: string
-          example: "@cf/meta/llama-3.2-3b-instruct"
+          example: "@cf/google/gemma-4-26b-a4b-it"
           description: Full model name
       responses:
         "200":
@@ -64,7 +64,7 @@ paths:
                 textGeneration:
                   summary: Text generation model
                   value:
-                    model: "@cf/meta/llama-3.2-3b-instruct"
+                    model: "@cf/google/gemma-4-26b-a4b-it"
                     contentType: "application/json"
                     taskType: "Text Generation"
                     connectionTypes: [batch, stream]
@@ -128,7 +128,7 @@ paths:
               textGenChat:
                 summary: Text generation — chat messages
                 value:
-                  model: "@cf/meta/llama-3.2-3b-instruct"
+                  model: "@cf/google/gemma-4-26b-a4b-it"
                   modelPayload:
                     messages:
                       - role: system
@@ -138,7 +138,7 @@ paths:
               textGenPrompt:
                 summary: Text generation — raw prompt
                 value:
-                  model: "@cf/meta/llama-3.2-3b-instruct"
+                  model: "@cf/google/gemma-4-26b-a4b-it"
                   modelPayload:
                     prompt: "Once upon a time"
                     max_tokens: 200
@@ -146,7 +146,7 @@ paths:
               textGenStream:
                 summary: Text generation — SSE streaming
                 value:
-                  model: "@cf/meta/llama-3.2-3b-instruct"
+                  model: "@cf/google/gemma-4-26b-a4b-it"
                   modelPayload:
                     messages:
                       - role: user
@@ -406,7 +406,7 @@ components:
       properties:
         name:
           type: string
-          example: "@cf/meta/llama-3.2-3b-instruct"
+          example: "@cf/google/gemma-4-26b-a4b-it"
         description:
           type: string
 
@@ -707,8 +707,8 @@ components:
       properties:
         model:
           type: string
-          description: Full model name (e.g. "@cf/meta/llama-3.2-3b-instruct")
-          example: "@cf/meta/llama-3.2-3b-instruct"
+          description: Full model name (e.g. "@cf/google/gemma-4-26b-a4b-it")
+          example: "@cf/google/gemma-4-26b-a4b-it"
         modelPayload:
           description: |
             Input for the model. The required shape depends on the model's task type.
